@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Tracker - Bapas Kelas II Purwokerto</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+
+    <nav class="bg-blue-900 text-white shadow-md">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold">Performance Tracker Bapas</h1>
+            <div class="space-x-4">
+                <button id="btn-nav-form" class="hover:text-blue-200 font-semibold underline decoration-2 underline-offset-4">Form Input</button>
+                <button id="btn-nav-dashboard" class="hover:text-blue-200 font-semibold">Dasbor Laporan</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+
+        <section id="section-form" class="block">
+            <div class="bg-white p-6 rounded-lg shadow-md border border-slate-200">
+                <h2 class="text-2xl font-bold text-blue-900 mb-6 border-b pb-2">Form Input Kinerja Harian</h2>
+                
+                <form id="form-kinerja" class="space-y-6">
+                    
+                    <div class="bg-slate-50 p-4 rounded border border-slate-200">
+                        <h3 class="text-lg font-semibold text-blue-800 mb-4">Pilar 1: Pendampingan Hukum</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-1">Jumlah Klien Didampingi</label>
+                                <input type="number" id="pendampingan-total" min="0" required class="w-full p-2 border rounded focus:ring-2 focus:ring-blue-900">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1">Rekomendasi Disetujui APH</label>
+                                <input type="number" id="pendampingan-disetujui" min="0" required class="w-full p-2 border rounded focus:ring-2 focus:ring-blue-900">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded border border-slate-200">
+                        <h3 class="text-lg font-semibold text-blue-800 mb-4">Pilar 2: Pembuatan Litmas (Selesai Tepat Waktu)</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-1">Jumlah Litmas Anak</label>
+                                <input type="number" id="litmas-anak" min="0" required class="w-full p-2 border rounded focus:ring-2 focus:ring-blue-900">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1">Jumlah Litmas Dewasa</label>
+                                <input type="number" id="litmas-dewasa" min="0" required class="w-full p-2 border rounded focus:ring-2 focus:ring-blue-900">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded border border-slate-200">
+                        <h3 class="text-lg font-semibold text-blue-800 mb-4">Pilar 3: Pembimbingan dan Pengawasan</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-1">Total Klien Dibimbing</label>
+                                <input type="number" id="bimbingan-total" min="0" required class="w-full p-2 border rounded focus:ring-2 focus:ring-blue-900">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1">Jumlah Klien Berhasil</label>
+                                <input type="number" id="bimbingan-berhasil" min="0" required class="w-full p-2 border rounded focus:ring-2 focus:ring-blue-900">
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-3 border rounded">
+                            <p class="text-sm font-medium mb-2 text-slate-600">Verifikasi Syarat Keberhasilan Klien (Wajib dicentang semua untuk validasi):</p>
+                            <div class="space-y-2 text-sm">
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" id="syarat-1" required class="form-checkbox text-blue-900">
+                                    <span>Menyelesaikan seluruh tahapan bimbingan</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" id="syarat-2" required class="form-checkbox text-blue-900">
+                                    <span>Berkelakuan baik</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" id="syarat-3" required class="form-checkbox text-blue-900">
+                                    <span>Tidak mengulangi tindak pidana</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" id="syarat-4" required class="form-checkbox text-blue-900">
+                                    <span>Memiliki penghasilan halal/pekerjaan tetap</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-blue-900 text-white font-bold py-3 px-4 rounded hover:bg-blue-800 transition duration-200">
+                        Simpan Data Kinerja
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <section id="section-dashboard" class="hidden">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-blue-900">Dasbor Laporan Kinerja</h2>
+                <button id="btn-clear-data" class="bg-red-600 text-white px-4 py-2 rounded text-sm hover:bg-red-700">Hapus Semua Data</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                <div class="bg-white p-4 rounded shadow border border-slate-200 text-center">
+                    <p class="text-sm text-slate-500 font-semibold">Total Pendampingan</p>
+                    <p id="sum-pendampingan" class="text-3xl font-bold text-blue-900 mt-2">0</p>
+                </div>
+                <div class="bg-white p-4 rounded shadow border border-slate-200 text-center">
+                    <p class="text-sm text-slate-500 font-semibold">Rata-rata Persetujuan APH</p>
+                    <p id="sum-persetujuan" class="text-3xl font-bold text-green-600 mt-2">0%</p>
+                </div>
+                <div class="bg-white p-4 rounded shadow border border-slate-200 text-center">
+                    <p class="text-sm text-slate-500 font-semibold">Total Litmas Selesai</p>
+                    <p id="sum-litmas" class="text-3xl font-bold text-blue-900 mt-2">0</p>
+                </div>
+                <div class="bg-white p-4 rounded shadow border border-slate-200 text-center">
+                    <p class="text-sm text-slate-500 font-semibold">Total Klien Berhasil</p>
+                    <p id="sum-berhasil" class="text-3xl font-bold text-blue-900 mt-2">0</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded shadow border border-slate-200 overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-blue-900 text-white">
+                            <th class="p-3 border-b text-sm">Tanggal</th>
+                            <th class="p-3 border-b text-sm">Pendampingan (Disetujui/Total)</th>
+                            <th class="p-3 border-b text-sm">Persentase</th>
+                            <th class="p-3 border-b text-sm">Litmas Selesai (Anak+Dewasa)</th>
+                            <th class="p-3 border-b text-sm">Klien Berhasil/Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body" class="text-sm">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Kunci untuk LocalStorage
+        const STORAGE_KEY = 'BAPAS_PERFORMANCE_DATA';
+
+        // Elemen DOM
+        const btnNavForm = document.getElementById('btn-nav-form');
+        const btnNavDashboard = document.getElementById('btn-nav-dashboard');
+        const sectionForm = document.getElementById('section-form');
+        const sectionDashboard = document.getElementById('section-dashboard');
+        const formKinerja = document.getElementById('form-kinerja');
+        const btnClearData = document.getElementById('btn-clear-data');
+
+        // Navigasi Antarmuka
+        function switchTab(tab) {
+            if (tab === 'form') {
+                sectionForm.classList.remove('hidden');
+                sectionDashboard.classList.add('hidden');
+                btnNavForm.classList.add('underline', 'decoration-2', 'underline-offset-4');
+                btnNavDashboard.classList.remove('underline', 'decoration-2', 'underline-offset-4');
+            } else {
+                sectionForm.classList.add('hidden');
+                sectionDashboard.classList.remove('hidden');
+                btnNavDashboard.classList.add('underline', 'decoration-2', 'underline-offset-4');
+                btnNavForm.classList.remove('underline', 'decoration-2', 'underline-offset-4');
+                renderDashboard();
+            }
+        }
+
+        btnNavForm.addEventListener('click', () => switchTab('form'));
+        btnNavDashboard.addEventListener('click', () => switchTab('dashboard'));
+
+        // Simpan Data
+        formKinerja.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const pTotal = parseInt(document.getElementById('pendampingan-total').value);
+            const pDisetujui = parseInt(document.getElementById('pendampingan-disetujui').value);
+            
+            // Validasi logis dasar
+            if (pDisetujui > pTotal) {
+                alert("Jumlah disetujui tidak boleh lebih dari total pendampingan!");
+                return;
+            }
+
+            const lAnak = parseInt(document.getElementById('litmas-anak').value);
+            const lDewasa = parseInt(document.getElementById('litmas-dewasa').value);
+            
+            const bTotal = parseInt(document.getElementById('bimbingan-total').value);
+            const bBerhasil = parseInt(document.getElementById('bimbingan-berhasil').value);
+
+            if (bBerhasil > bTotal) {
+                alert("Jumlah klien berhasil tidak boleh lebih dari total klien dibimbing!");
+                return;
+            }
+
+            const presentasePersetujuan = pTotal === 0 ? 0 : ((pDisetujui / pTotal) * 100).toFixed(1);
+
+            const record = {
+                id: Date.now(),
+                tanggal: new Date().toLocaleDateString('id-ID'),
+                pTotal, pDisetujui, presentasePersetujuan,
+                lAnak, lDewasa, totalLitmas: lAnak + lDewasa,
+                bTotal, bBerhasil
+            };
+
+            let data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            data.push(record);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+
+            alert("Data kinerja berhasil disimpan!");
+            formKinerja.reset();
+        });
+
+        // Render Dasbor
+        function renderDashboard() {
+            let data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            
+            // Variabel Kalkulasi Ringkasan
+            let sumP = 0, sumPDisetujui = 0, sumL = 0, sumB = 0;
+            const tbody = document.getElementById('table-body');
+            tbody.innerHTML = '';
+
+            if (data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-slate-500">Belum ada data kinerja.</td></tr>';
+            } else {
+                data.reverse().forEach(row => {
+                    // Akumulasi ringkasan
+                    sumP += row.pTotal;
+                    sumPDisetujui += row.pDisetujui;
+                    sumL += row.totalLitmas;
+                    sumB += row.bBerhasil;
+
+                    // Baris tabel
+                    const tr = document.createElement('tr');
+                    tr.className = 'border-b hover:bg-slate-50';
+                    tr.innerHTML = `
+                        <td class="p-3">${row.tanggal}</td>
+                        <td class="p-3">${row.pDisetujui} / ${row.pTotal}</td>
+                        <td class="p-3 font-semibold ${row.presentasePersetujuan >= 50 ? 'text-green-600' : 'text-red-500'}">${row.presentasePersetujuan}%</td>
+                        <td class="p-3">${row.totalLitmas}</td>
+                        <td class="p-3">${row.bBerhasil} / ${row.bTotal}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            // Update Kartu Ringkasan
+            document.getElementById('sum-pendampingan').textContent = sumP;
+            document.getElementById('sum-litmas').textContent = sumL;
+            document.getElementById('sum-berhasil').textContent = sumB;
+            
+            const avgPersetujuan = sumP === 0 ? 0 : ((sumPDisetujui / sumP) * 100).toFixed(1);
+            document.getElementById('sum-persetujuan').textContent = avgPersetujuan + '%';
+        }
+
+        // Hapus Data
+        btnClearData.addEventListener('click', () => {
+            if (confirm('Anda yakin ingin menghapus semua data riwayat? Tindakan ini tidak dapat dibatalkan.')) {
+                localStorage.removeItem(STORAGE_KEY);
+                renderDashboard();
+                alert('Data berhasil dihapus.');
+            }
+        });
+    </script>
+</body>
+</html>
